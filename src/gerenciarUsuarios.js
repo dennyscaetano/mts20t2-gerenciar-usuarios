@@ -1,23 +1,41 @@
-// Criamos um array inicial chamado "usuarios" que já começa com quatro nomes
-const usuarios = ['Matheus', 'Marcos', 'Lucas', 'João'];
+// Criamos um array chamado "usuarios"
+// Cada elemento do array é um objeto que representa um usuário
+// Cada usuário tem duas propriedades: "nome" e "email"
+const usuarios = [
+    { 
+        nome: 'Matheus',
+        email: 'matheus@gospel.com'
+    },
+    { 
+        nome: 'Marcos',
+        email: 'marcos@gospel.com'
+    },
+    { 
+        nome: 'Lucas',
+        email: 'lucas@gospel.com'
+    },
+    { 
+        nome: 'João',
+        email: 'joao@gospel.com'
+    }
+];
 
-// Função para retornar todos os usuários do array
-// Sempre que for chamada, ela devolve a lista atual de usuários
+// Função responsável por adicionar um novo usuário na lista
+// Ela recebe como parâmetro um objeto no formato { nome: '...', email: '...' }
+// e insere esse objeto no final do array "usuarios" usando o método push()
+function adicionarNovoUsuario(usuario) {
+    usuarios.push(usuario);
+}
+
+// Função responsável por retornar a lista atualizada de usuários
+// Sempre que chamada, devolve o array completo "usuarios"
 function retornarUsuarios() {
     return usuarios;
 }
 
-// Função para adicionar um novo usuário ao array
-// Recebe como parâmetro o nome do usuário e usa o método push()
-// O método push adiciona o valor passado no final do array
-function adicionarNovoUsuario(nome) {
-    usuarios.push(nome);
-}
-
 // Exportamos as funções para que possam ser usadas em outros arquivos
-// Assim, quando outro arquivo fizer "require" deste módulo,
-// terá acesso às funções retornarUsuarios e adicionarNovoUsuario
-module.exports = { 
+// Assim, outros arquivos podem importar e manipular a lista de usuários
+module.exports = {
     retornarUsuarios,
     adicionarNovoUsuario
-};
+}
